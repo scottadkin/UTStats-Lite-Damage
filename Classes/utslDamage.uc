@@ -317,6 +317,8 @@ function updateStats(Pawn Victim, Pawn InstigatedBy, name DamageType, int Damage
 
 	local PlayerReplicationInfo VPRI;
 	local PlayerReplicationInfo IPRI;
+
+    
 	
 	UpdatePlayerWeaponStats(InstigatedBy, Victim, DamageDone, DamageType);
 	
@@ -324,11 +326,14 @@ function updateStats(Pawn Victim, Pawn InstigatedBy, name DamageType, int Damage
     if(bOnlyTrackWeaponDamage){
         return;
     }
+
+    if(Victim != None) VPRI = Victim.PlayerReplicationInfo;
+    if(InstigatedBy != None) IPRI = InstigatedBy.PlayerReplicationInfo;
 	
 	
-	if(InstigatedBy != None && InstigatedBy.IsA('StationaryPawn') && Vpri != None){
+	if(InstigatedBy != None && InstigatedBy.IsA('StationaryPawn') && VPRI != None){
 		
-		updateDamage(Vpri, 'cannon', DamageDone);	
+		updateDamage(VPRI, 'cannon', DamageDone);	
 		return;
 	
 	}
@@ -337,24 +342,24 @@ function updateStats(Pawn Victim, Pawn InstigatedBy, name DamageType, int Damage
 	if(InstigatedBy == None){
 		
 		if(DamageType == 'Fell'){
-			updateDamage(Vpri, 'fell', DamageDone);
+			updateDamage(VPRI, 'fell', DamageDone);
 			return;
 		}
 		
 		if(DamageType == 'Drowned'){
-			updateDamage(Vpri, 'drown', DamageDone);
+			updateDamage(VPRI, 'drown', DamageDone);
 			return;
 		}
 	}
 	
 
 	
-	if(Vpri != None && Ipri != None){
+	if(VPRI != None && IPRI != None){
 	
 	
-		if(VPri.PlayerId == Ipri.PlayerID){
+		if(VPRI.PlayerId == IPRI.PlayerID){
 		
-			updateDamage(Ipri, 'self', DamageDone);
+			updateDamage(IPRI, 'self', DamageDone);
 			return;
 		}
 	
@@ -362,36 +367,36 @@ function updateStats(Pawn Victim, Pawn InstigatedBy, name DamageType, int Damage
 		
 		if(!bTeamGame){
 		
-			updateDamage(Ipri, 'delt', DamageDone);
-			updateDamage(Vpri, 'taken', DamageDone);
+			updateDamage(IPRI, 'delt', DamageDone);
+			updateDamage(VPRI, 'taken', DamageDone);
 			return;
 			
 		}else{
 			
-			if(Vpri.Team == Ipri.Team){
+			if(VPRI.Team == IPRI.Team){
 			
-				updateDamage(Ipri, 'teamDelt', DamageDone);
-				updateDamage(Vpri, 'teamTaken', DamageDone);
+				updateDamage(IPRI, 'teamDelt', DamageDone);
+				updateDamage(VPRI, 'teamTaken', DamageDone);
 				return;
 				
 			}else{
 			
-				updateDamage(Ipri, 'delt', DamageDone);
-				updateDamage(Vpri, 'taken', DamageDone);
+				updateDamage(IPRI, 'delt', DamageDone);
+				updateDamage(VPRI, 'taken', DamageDone);
 				return;
 				
 			}				
 		}		
 	}
 	
-	if(Vpri != None && Ipri == None){
+	if(VPRI != None && IPRI == None){
 		
-		updateDamage(Vpri, 'taken', DamageDone);
+		updateDamage(VPRI, 'taken', DamageDone);
 		return;
 	}
 	
-	if(Vpri == None && Ipri != None){
-		updateDamage(Ipri, 'delt', DamageDone);
+	if(VPRI == None && IPRI != None){
+		updateDamage(IPRI, 'delt', DamageDone);
 		return;
 	}
 
