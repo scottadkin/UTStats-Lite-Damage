@@ -290,15 +290,6 @@ function UpdatePlayerWeaponStats(Pawn InstigatedBy, Pawn Victim, int Damage, nam
         //log("Redeemer damage but player not holding redeemer");
         WeaponName = RedeemerName;
 
-    }else if(bCheckBothRipperDamageTypes && DamageType == RipperAltDamageType && WeaponName != RipperName){
-
-        //log("bCheckBothRipperDamage type override");
-        WeaponName = RipperName;
-
-    }else if(bCheckBothFlakCannonDamageTypes && DamageType == FlakCannonAltDamageType && WeaponName != FlakCannonName){
-
-        //log("bCheckBothFlakDamage type override");
-        WeaponName = FlakCannonName;
     }
 
 		
@@ -434,25 +425,28 @@ function bool HandleEndGame(){
 	local int i;
 	local PlayerDamage D;
 	local int x;
-	
-	for(i = 0; i < 255; i++){
-		
-		D = DamageList[i];
-		if(d.PID == -1) break;
 
-        if(!bOnlyTrackWeaponDamage){
-		    printLog("d" $chr(9)$ D.PID $chr(9)$ D.DamageDelt $chr(9)$D.DamageTaken$chr(9)$D.SelfDamage$chr(9)$D.teamDamageDelt$chr(9)$D.teamDamageTaken$chr(9)$D.FallDamage$chr(9)$D.DrownDamage$chr(9)$D.CannonDamage);
+    if(Level.Game.SetEndCams("")){
+
+        for(i = 0; i < 255; i++){
+            
+            D = DamageList[i];
+            if(d.PID == -1) break;
+
+            if(!bOnlyTrackWeaponDamage){
+                printLog("d" $chr(9)$ D.PID $chr(9)$ D.DamageDelt $chr(9)$D.DamageTaken$chr(9)$D.SelfDamage$chr(9)$D.teamDamageDelt$chr(9)$D.teamDamageTaken$chr(9)$D.FallDamage$chr(9)$D.DrownDamage$chr(9)$D.CannonDamage);
+            }
+
+            for(x = 0; x < 32; x++){
+            
+                if(D.WeaponDamage[x].WeaponName == ""){
+                    break;
+                }
+                
+                printLog("wd"$chr(9)$D.PID$chr(9)$D.WeaponDamage[x].WeaponName$chr(9)$D.WeaponDamage[x].DamageDelt);
+            }
         }
-
-		for(x = 0; x < 32; x++){
-		
-			if(D.WeaponDamage[x].WeaponName == ""){
-				break;
-			}
-			
-			printLog("wd"$chr(9)$D.PID$chr(9)$D.WeaponDamage[x].WeaponName$chr(9)$D.WeaponDamage[x].DamageDelt);
-		}
-	}
+    }
 	
 	
 	if(NextMutator != None){
